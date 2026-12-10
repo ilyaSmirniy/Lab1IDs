@@ -1,0 +1,25 @@
+@startuml
+title C4 Level 3: компоненти Backend
+
+() "REST API заяв" as IApp
+() "INotification" as INotify
+() "IApplicationRepository" as IRepo
+() "IAccessControl" as IAccess
+
+component "ApplicationController" as Ctrl
+component "ApplicationService" as Service
+component "AccessControl" as Access
+component "ApplicationRepository" as Repo
+component "MailAdapter" as Mail
+() "IApplicationService" as ISvc
+
+IApp - Ctrl
+ISvc - Service
+Ctrl -( ISvc
+IAccess - Access
+Service -( IAccess
+IRepo - Repo
+Service -( IRepo
+INotify - Mail
+Service -( INotify
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+title Подання заяви
+actor "Студент" as S
+participant "Вебзастосунок" as W
+participant "Backend" as A
+database "PostgreSQL" as D
+participant "Пошта" as M
+
+S -> W: заповнює форму
+loop поки є помилки у полях
+  W --> S: показує помилки
+  S -> W: виправляє дані
+end
+opt є вкладений файл
+  S -> W: додає файл
+end
+W -> A: POST /applications
+alt дані коректні
+  A -> D: зберегти заяву
+  D --> A: id
+  A -> M: лист про реєстрацію
+  A --> W: 201 Created
+else дані некоректні
+  A --> W: 400 Bad Request
+end
+W --> S: результат
+@enduml

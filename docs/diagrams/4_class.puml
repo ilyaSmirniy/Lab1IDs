@@ -1,0 +1,54 @@
+@startuml
+title Доменна модель
+
+class Group {
+  - id: UUID
+  - name: String
+  + addStudent(s: Student): void
+}
+class Student {
+  - id: UUID
+  - fullName: String
+  + submit(a: Application): void
+}
+class Application {
+  - id: UUID
+  - type: String
+  - status: ApplicationStatus
+  + submit(): void
+  + approve(): void
+  + reject(reason: String): void
+}
+class Test {
+  - id: UUID
+  - title: String
+  - durationMin: int
+  + maxScore(): int
+}
+class Question {
+  - id: UUID
+  - text: String
+  - points: int
+  + check(answer: String): boolean
+}
+class Attempt {
+  - id: UUID
+  - startedAt: DateTime
+  - score: int
+  + finish(): void
+}
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+Group "1" o-- "0..*" Student
+Student "1" --> "0..*" Application
+Student "1" --> "0..*" Attempt
+Test "1" *-- "1..*" Question
+Test "1" <-- "0..*" Attempt
+Application "0..*" --> "1" ApplicationStatus
+@enduml

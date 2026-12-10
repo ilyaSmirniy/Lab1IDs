@@ -1,0 +1,11 @@
+@startuml
+title Життєвий цикл заяви
+[*] --> Draft : створення
+Draft --> Submitted : submit()
+Submitted --> InReview : деканат узяв у роботу
+InReview --> Approved : approve()
+InReview --> Rejected : reject(reason)
+InReview --> Draft : повернено на доопрацювання
+Approved --> [*]
+Rejected --> [*]
+@enduml

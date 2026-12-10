@@ -1,0 +1,33 @@
+@startuml
+title Проходження тесту
+actor "Студент" as S
+participant "Вебзастосунок" as W
+participant "Backend" as A
+database "PostgreSQL" as D
+queue "RabbitMQ" as Q
+participant "Обробник тестів" as H
+
+S -> W: починає тест
+W -> A: POST /attempts
+A -> D: створити спробу
+A --> W: питання
+loop для кожного питання
+  S -> W: відповідь
+  W -> A: PUT /attempts/{id}/answers
+  A -> D: зберегти відповідь
+end
+W -> A: POST /attempts/{id}/finish
+alt час не вийшов
+  A ->> Q: AttemptFinished
+  A --> W: 202 Accepted
+  Q ->> H: AttemptFinished
+  H -> D: зберегти бали
+else час вийшов
+  A --> W: 409 Conflict
+end
+opt студент відкриває результат
+  W -> A: GET /attempts/{id}
+  A -> D: прочитати бали
+  A --> W: результат
+end
+@enduml

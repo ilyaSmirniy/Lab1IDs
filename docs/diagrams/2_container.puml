@@ -1,0 +1,28 @@
+@startuml
+!include <C4/C4_Container>
+title C4 Level 2: контейнери Smart Campus
+
+Person(user, "Користувач", "Студент, викладач, деканат")
+System_Ext(idp, "Провайдер облікових записів")
+System_Ext(mail, "Поштовий сервіс")
+
+System_Boundary(campus, "Smart Campus") {
+  Container(web, "Вебзастосунок", "React", "Інтерфейс у браузері")
+  Container(api, "Backend", "Java, Spring Boot", "Модульний моноліт")
+  Container(auth, "Сервіс автентифікації", "Keycloak", "OIDC, ролі")
+  ContainerDb(db, "База даних", "PostgreSQL", "Дані порталу")
+  ContainerQueue(mq, "Брокер повідомлень", "RabbitMQ", "Черга перевірки тестів")
+  Container(worker, "Обробник тестів", "Java", "Асинхронно рахує бали")
+}
+
+Rel(user, web, "Користується", "HTTPS")
+Rel(web, api, "Викликає API", "HTTPS/JSON")
+Rel(web, auth, "Вхід", "HTTPS, OIDC")
+Rel(api, auth, "Отримує ключі перевірки токенів", "HTTPS/JSON")
+Rel(api, db, "Читає та пише", "JDBC, TCP/IP")
+Rel(api, mq, "Публікує подію", "AMQP")
+Rel(mq, worker, "Доставляє подію", "AMQP")
+Rel(worker, db, "Зберігає бали", "JDBC, TCP/IP")
+Rel(auth, idp, "Читає облікові записи", "LDAPS")
+Rel(api, mail, "Надсилає листи", "SMTP/TLS")
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Context>
+title C4 Level 1: Smart Campus
+
+Person(student, "Студент", "Розклад, оцінки, заяви, тести")
+Person(teacher, "Викладач", "Журнал і тести")
+Person(dean, "Деканат", "Погоджує заяви")
+System(campus, "Smart Campus", "Університетський портал")
+System_Ext(idp, "Провайдер облікових записів", "Облікові записи університету")
+System_Ext(mail, "Поштовий сервіс", "Надсилає листи")
+
+Rel(student, campus, "Користується", "HTTPS")
+Rel(teacher, campus, "Користується", "HTTPS")
+Rel(dean, campus, "Користується", "HTTPS")
+Rel(campus, idp, "Отримує дані користувачів", "LDAPS")
+Rel(campus, mail, "Надсилає листи", "SMTP/TLS")
+@enduml
